@@ -1,12 +1,13 @@
 ---
 name: "prompting-opus-5"
-description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Opus 5 pinned as claude-opus-5 will execute, when choosing Opus 5 effort or thinking settings, or when migrating prompts written for Opus 4.x. In Claude Code 2.1.280+ the "opus" alias runs Opus 5.5 instead; use prompting-opus-5-5 for that.
+description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Opus 5 pinned as claude-opus-5 will execute, when choosing Opus 5 effort or thinking settings, or when migrating prompts written for Opus 4.x. When the opus alias resolves to 5.5, use prompting-opus-5-5.
 ---
 
 # Prompting Claude Opus 5
 
-For pinned `claude-opus-5` only; `model: opus` now runs Opus 5.5
-(`prompting-opus-5-5`). Opus 5 verifies its own work and reviews well, so most
+Use this guide for `claude-opus-5`. For 5.5 use `prompting-opus-5-5`.
+
+Opus 5 verifies its own work and reviews well, so most
 of the work is removing habits older models needed.
 
 ## Tendencies and what to write
@@ -32,7 +33,6 @@ of the work is removing habits older models needed.
   or below. Prefer `low` effort with thinking over thinking off.
 - **API:** give `max_tokens` headroom at `xhigh`/`max` (start around 64k).
   Sampling parameters and prefill return 400s.
-- **Price:** $5 / $25 per 1M tokens.
 - **Claude Code:** `model: claude-opus-5` plus `effort:` in the definition. Cap
   spawning with `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` and
   `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`.

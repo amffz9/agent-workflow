@@ -1,6 +1,6 @@
 ---
 name: prompting-sonnet-5-5
-description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Sonnet 5.5 (claude-sonnet-5-5, or model "sonnet" in Claude Code 2.1.284+) will execute, including implementer, test-author and scout subagents, when choosing Sonnet 5.5 effort or thinking settings, or when migrating prompts or API code written for Sonnet 5.
+description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Sonnet 5.5 (claude-sonnet-5-5, including when the sonnet alias resolves to this model) will execute, including implementer, test-author and scout subagents, when choosing Sonnet 5.5 effort or thinking settings, or when migrating prompts or API code written for Sonnet 5.
 ---
 
 # Prompting Claude Sonnet 5.5
@@ -8,8 +8,7 @@ description: Use when writing a prompt, subagent brief, system prompt, agent def
 Wording and settings only; routing and brief structure are in
 `delegating-to-subagents`. Sonnet 5 prompts work unchanged, so the patterns in
 `prompting-sonnet-5` still apply: state the full scope, give the whole task up
-front, and ask for every review finding. For the hardest long-horizon work, use
-Opus 5.5.
+front, and ask for every review finding. For more complex work consider Opus 5.5 or Fable 5.2.
 
 ## Settings
 
@@ -31,11 +30,9 @@ Opus 5.5.
 - **Caching:** changing top-level effort breaks the cache; per-message effort
   (beta) keeps it. Keep conversations append-only, because thinking blocks are
   tied to the prefix.
-- **Price:** $2 / $10 per 1M tokens; cache reads $0.20.
-- **Claude Code:** `model: sonnet` runs Sonnet 5.5 on the Anthropic API. Set
-  `effort:` in the definition; pin `claude-sonnet-5` to keep Sonnet 5.
-  Cyber-flagged requests fall back to Sonnet 5. Biology-flagged requests are
-  refused with no fallback, so send biology-adjacent work to another model.
+- **Claude Code:** confirm `sonnet` selects Sonnet 5.5 in this session.
+  Pin `claude-sonnet-5-5` where supported and check effective effort
+  overrides in `delegating-to-subagents`.
 
 ## Tendencies and what to write
 

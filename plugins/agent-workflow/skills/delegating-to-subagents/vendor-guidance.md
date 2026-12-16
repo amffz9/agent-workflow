@@ -14,16 +14,20 @@ without notice.
 | Agents ≈4x chat tokens, multi-agent ≈15x. Poor fit for tightly interdependent work. | [MARS] |
 | Every delegation needs objective, output format, tool guidance and boundaries; vague briefs cause duplicated work. | [MARS] |
 | A non-fork subagent sees only its prompt; only its final message returns. Return ~1–2k-token summaries; write large output to files. | [SDK], [CTX] |
-| Model resolution: per-call `model` → frontmatter → `CLAUDE_CODE_SUBAGENT_MODEL` → parent. Only a definition's `effort` sets effort. | [CC] |
+| Check the actual subagent model in `/tasks`. Non-fork agents can take per-call effort on Claude Code 2.1.292+. Environment overrides apply. | [CC] |
 | Worktree isolation branches from the default branch, not the parent's HEAD. | [CC] |
 | Say the why; say what to do rather than what to avoid; no ALL-CAPS. | [BP] |
 | Sonnet 5 is literal and won't generalize an instruction; state full scope. | [S5] |
 | "Only report high-severity" hides findings. Ask for everything with severity and confidence. | [O5], [S5] |
-| `opus` resolves to Opus 5.5 in Claude Code 2.1.280+; default effort `medium`. | [CCM], [EFF] |
+| Anthropic API aliases normally select Opus, Sonnet and Haiku 5.5. Other providers and local overrides can differ. | [CCM], [OVERVIEW] |
+| Fable 5.2 needs Claude Code 2.1.321+. The Claude apps gateway can map `fable` to Fable 5. Specify completion criteria for long tasks. | [CCM], [F52] |
+| Haiku 5.5 needs 2.1.293+. Give bounded tasks and explicit verification criteria at lower effort. | [CCM], [H55] |
 | Opus 5.5 can end a long task with a report while work remains; send open items back, two or three times at most. | [O55] |
-| `sonnet` resolves to Sonnet 5.5 in Claude Code 2.1.284+; Claude Code default effort `medium`. | [CCM] |
 | Sonnet 5.5 at `low`/`medium` may check in before finishing and at `low` may skip verification; at `xhigh`/`max` it starts its own review rounds, sometimes with reviewer subagents. | [S55] |
 
+- [OVERVIEW] https://platform.claude.com/docs/en/about-claude/models/overview
+- [F52] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+- [H55] https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
 - [CC] https://code.claude.com/docs/en/sub-agents
 - [CCM] https://code.claude.com/docs/en/model-config
 - [SDK] https://code.claude.com/docs/en/agent-sdk/subagents
@@ -48,8 +52,8 @@ without notice.
 | Reviews: findings first by severity with file:line, then open questions, summary last. | [CXPG] |
 | Upfront plan requests can make Codex models stop early. | [CXPG] |
 | `codex exec`: read-only by default; `-o` writes the final message only; `.git` stays read-only in workspace-write. | [CXEXEC], [CXSEC] |
-| Codex starting efforts: Sol `medium`, Luna `high`, Astra `low`. | [MODELS] |
-| GPT-6.1 Sol is the recommended Codex model for complex work; near-Astra at a fifth of the price. No `none`/`minimal` effort; tool calls need Responses. | [G6], [MODELS] |
+| GPT-6.2 Sol for everyday coding, GPT-6.3 Astra for demanding work, GPT-6.1 Terra for visual tasks, GPT-6 Luna for repeatable tasks. | [MODELS] |
+| Check available efforts in the client. Ultra uses parallel agents. Persistent is available with GPT-6.3 Astra where enabled. | [MODELS] |
 
 - [GUIDE] https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
 - [ORCH] https://developers.openai.com/api/docs/guides/agents/orchestration

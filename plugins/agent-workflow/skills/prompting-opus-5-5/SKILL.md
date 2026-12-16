@@ -1,6 +1,6 @@
 ---
 name: "prompting-opus-5-5"
-description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Opus 5.5 (claude-opus-5-5, or model "opus" in Claude Code 2.1.280+) will execute, when choosing Opus 5.5 effort, when an Opus 5.5 agent stops partway through a long unattended task, or when migrating prompts or API code written for Opus 5.
+description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Opus 5.5 (claude-opus-5-5, including when the opus alias resolves to this model) will execute, when choosing Opus 5.5 effort, when an Opus 5.5 agent stops partway through a long unattended task, or when migrating prompts or API code written for Opus 5.
 ---
 
 # Prompting Claude Opus 5.5
@@ -23,10 +23,9 @@ mean, give the whole spec up front, and leave out "double-check" lines.
 - **Keep conversations append-only.** Thinking blocks are tied to the prefix, so
   change instructions with mid-conversation system messages. Per-message effort
   (beta) keeps the cache; changing top-level effort breaks it.
-- **Price:** $4 / $20 per 1M tokens; cache reads $0.20.
-- **Claude Code:** `model: opus` runs Opus 5.5. Set `effort:` in the definition,
-  because a user-level `effortLevel` doesn't apply to it. Pin `claude-opus-5` to
-  keep Opus 5.
+- **Claude Code:** confirm `opus` selects Opus 5.5 in this session.
+  Pin `claude-opus-5-5` where supported and check effective effort
+  overrides in `delegating-to-subagents`.
 
 ## Tendencies and what to write
 

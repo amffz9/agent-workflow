@@ -8,61 +8,59 @@ description: 'Delegate a review, analysis, or (with approval) an implementation 
 `codex exec` runs the codex CLI non-interactively. Delegate judgment or
 execution, not facts: anything directly checkable is cheaper to check yourself.
 
-**On Windows, run it through the Bash tool, not PowerShell.** The command below
-needs a heredoc and `< /dev/null`. Run it from the project root and pass
-`-C .`, so no machine path appears in the command.
+The example uses Bash syntax, including on Windows. Run from the project
+root. Set `SCRATCHPAD` to the existing session scratch folder in that shell.
+Keep the output and log outside the reviewed files.
 
 | Mode | Sandbox | Model | Needs approval? |
 |---|---|---|---|
-| Review / analysis | `-s read-only` | `gpt-6.1-sol` (hard ones: `gpt-6-astra`) | No |
-| Implementation | `-s workspace-write` | `gpt-6-luna` | Yes, ask first |
+| Review / analysis | `-s read-only` | `gpt-6.2-sol` for routine work, `gpt-6.3-astra` for difficult reviews | No |
+| Implementation | `-s workspace-write` | `gpt-6-luna` for precise edits, `gpt-6.2-sol` for broader changes | Yes, ask first |
 
-## Models and cost
+## Models and effort
 
-| Slug | Price per 1M (in / out) | Start at | Roughly | Use for |
-|---|---|---|---|---|
-| `gpt-6-luna` | $0.10 / $0.50 | `high` | Sonnet / Haiku | Implementation from a precise brief |
-| `gpt-6.1-sol` | $2 / $10 | `medium` | Opus | Reviews and everyday work; near-Astra on many tasks |
-| `gpt-6-astra` | $10 / $50 | `low`–`medium` | Fable | Hard reviews and subtle bugs only |
-| `gpt-6-sol` | $2 / $10 | `medium` | | Previous Sol; fallback if 6.1 isn't enabled for you |
-| `gpt-5.6-*` | Sol $4 / $20 | | | Fallback during the rollout |
+Confirm `command -v codex` finds the CLI in this shell. If unavailable,
+report that before attempting delegation. Check `codex --version` and
+the interactive `/model` picker for the same
+account and workspace that will run the brief. For an offline hint, read only
+`slug`, `visibility`, `default_reasoning_level` and `supported_reasoning_levels`
+from `models` in the UTF-8 `models_cache.json` under Codex home (normally
+`~/.codex`). A stale or hidden entry cannot establish access. Honor a requested
+pin. If unavailable, report the mismatch before substituting another model.
 
-Prices and starting efforts are from OpenAI's docs. "Roughly" carries over your
-GPT-5.6 calibration to the equivalent 6-series tier. Neither has been checked on
-your machine: run one small read-only job and check
-`~/.codex/models_cache.json` first, since the cache is the authority on slugs
-and efforts. On Windows, read the
-cache as UTF-8.
+| Current Codex slug | Suggested start | Work | Prompting skill |
+|---|---|---|---|
+| `gpt-6.2-sol` | Client default | Everyday coding and reviews across files | `prompting-gpt-6-sol-luna` |
+| `gpt-6.3-astra` | `low` | Difficult diagnosis, end-to-end changes and demanding reviews | `prompting-gpt-6-astra` |
+| `gpt-6.1-terra` | Client default | Visual analysis and computer use (CLI 0.159.0+) | `prompting-gpt-6-1-terra` |
+| `gpt-6-luna` | `high` | Bounded, repeatable work with clear checks | `prompting-gpt-6-sol-luna` |
 
-6.1 Sol has no `none` effort; its lowest is `low`. On Enterprise and Edu an
-admin must enable it first.
-
-- **Reviews → 6.1 sol.** Escalate to astra, at five times the price, only when a sol
-  review comes back thin on something known to be hard, or the failure mode is
-  expensive. Not for small diffs.
-- **Implementation → luna.** Give it a closed file list and one well-specified
-  task; send multi-file or judgment-heavy work to sol.
-- **Effort:** use the lowest that gets the result. `xhigh`/`max` for the hardest
-  problems; `ultra` fans out to subagents (not on luna) when the work splits
-  cleanly. Levels don't carry across generations. Always pass `-m` and
-  `-c model_reasoning_effort=` so a moved default doesn't change the run.
+Examples pin effort for repeatability. Confirm the level for the selected
+slug first. Adjust using representative tasks and observed usage. API prices
+and subscription limits vary independently. See [Codex models](https://learn.chatgpt.com/docs/models).
 
 ```sh
--m gpt-6.1-sol -c model_reasoning_effort="medium"  # reviews
--m gpt-6-astra -c model_reasoning_effort="medium"  # hard reviews only
--m gpt-6-luna  -c model_reasoning_effort="high"    # implementation
+-m gpt-6.2-sol   -c model_reasoning_effort="low"   # routine review
+-m gpt-6.3-astra -c model_reasoning_effort="medium" # difficult review
+-m gpt-6.1-terra -c model_reasoning_effort="low"   # visual analysis
+-m gpt-6-luna    -c model_reasoning_effort="high"  # focused edit
 ```
+
+Use ordinary efforts for one reviewer. Ultra can initiate parallel work and
+Luna tops out at Max. Persistent on 6.3 Astra is for explicitly requested
+multi-stage autonomy. Check mode availability separately and retain the same
+scope, sandbox and approval rules.
 
 ## The command
 
 ```sh
 codex exec -s read-only -C . \
-  -m gpt-6.1-sol -c model_reasoning_effort="medium" \
-  -o <scratchpad>/codex-review.md \
+  -m gpt-6.2-sol -c model_reasoning_effort="low" \
+  -o "${SCRATCHPAD:?Set SCRATCHPAD}/codex-review.md" \
   "$(cat <<'PROMPT'
 <the brief>
 PROMPT
-)" < /dev/null > <scratchpad>/run.log 2>&1
+)" < /dev/null > "$SCRATCHPAD/run.log" 2>&1
 ```
 
 | Flag | Why |
@@ -89,8 +87,9 @@ PROMPT
 5. **file:line for every claim,** which makes fabricated findings visible.
 6. **Read-only:** no files changed, no tests run.
 
-Load `prompting-gpt-6-sol-luna` for 6.1 sol, 6 sol or luna, `prompting-gpt-6-astra` for
-astra, and `prompting-gpt-5-6` for any `gpt-5.6-*` slug.
+Use the guide in the model table. Earlier Sol and Astra pins use their
+respective family guides. Load `prompting-gpt-5-6` only for an explicitly
+selected, available GPT-5.6 model.
 
 ## After it returns
 
@@ -103,7 +102,7 @@ survived verification and what didn't, with reasons.
 A second agent editing the working tree: **ask before the first one in a
 session** and say what codex may write. Use the command above with
 `-s workspace-write -m gpt-6-luna -c model_reasoning_effort="high"` and
-`-o <scratchpad>/codex-impl.md`.
+`-o "$SCRATCHPAD/codex-impl.md"`.
 
 Good fit: a written plan, acceptance criteria, a mechanical migration across
 many sites. Poor fit: exploratory work, a moving design, or judgment calls the

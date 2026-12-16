@@ -7,7 +7,13 @@ agent-workflow
 - delegating-to-subagents: when and how to hand work to other agents, and how to brief them.
 - debugging: reproduce, find the real cause, verify; no dismissing failures as flaky or unrelated.
 - codex: reviews and second opinions from the codex CLI.
-- prompting-*: how to write prompts for specific Claude and GPT models.
+- prompting-*: briefs for Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5,
+  GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna, plus earlier pins.
+
+Model guidance checked 2026-12-16. See the delegation skill for model-to-skill
+routing and its vendor-guidance.md for sources. Check the active client's
+model picker before using a pinned example. Availability depends on the account,
+provider and client version.
 
 android
 - android-*: Android and Kotlin Multiplatform development, from architecture to testing.

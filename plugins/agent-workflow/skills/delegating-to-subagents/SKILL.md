@@ -23,34 +23,24 @@ row below fits. Codex CLI mechanics are in the `codex` skill; sources are in
 | An independent review or second opinion | A different model: `codex`, read-only. An opus reviewer if codex is unavailable. |
 | A decision that belongs to the user | The user |
 
-- **Prefer a matching custom agent in `.claude/agents/`.** Its definition fixes
-  model, effort, tools and report format. The Agent tool has no effort
-  parameter, so only a definition sets effort.
-- **`opus` and `sonnet` are aliases that resolve by Claude Code version** (and
-  by provider, if you're not on the Anthropic API). Pin the full ID
-  (`claude-opus-5-5`) in a definition when the model matters, and load the
-  prompting skill for what the alias actually resolves to.
-- **Set `effort:` in every definition.** The default differs by model and has
-  moved between Claude Code releases, so an unset lane changes behaviour when
-  you update. Choose the level per lane and re-check it after a model change;
-  effort scales are recalibrated per release.
-- **Implementer briefs say to keep going until done-when is met,** regardless
-  of level. Sonnet 5.5 at lower effort may stop to check in early, and the
-  line costs nothing where it isn't needed.
-- **Choose model and effort by cost per task, not price per token.** Effort
-  multiplies tokens, so a cheaper model near the top of its range can cost
-  more than a stronger model lower in its range for the same result. Before
-  raising an implementer's effort, compare against the next model up at a
-  lower level. On Cursor's CursorBench in October 2026, Opus 5.5 at `high`
-  outscored Sonnet 5.5 at `max` for a little over half the cost per task.
-  Re-check when either model changes.
-- **Treat "this lane needs `xhigh` or `max`" as a routing signal.** It usually
-  means the task is open-ended, which belongs to the stronger model, or
-  under-specified, which belongs in the brief. Sonnet 5.5 at those levels also
-  starts its own review rounds and reviewer subagents, so a delegated Sonnet
-  run at `xhigh`/`max` is fan-out you didn't choose. If you run one anyway,
-  the brief says: when checks pass, stop; no self-started reviews or reviewer
-  subagents.
+- **Prefer a matching custom agent in `.claude/agents/`.** Its definition sets
+  defaults for model, effort, tools and report format. Check the actual model
+  in `/tasks` when it matters. Provider mappings and overrides can change it.
+- **Resolve aliases before briefing.** On current Claude Code with the
+  Anthropic API, `opus`, `sonnet` and `haiku` normally select their 5.5 models.
+  Other providers may select older versions. `fable` normally selects 5.2,
+  but Claude apps gateway sessions can select Fable 5. Pin a supported provider
+  ID for reproducible runs.
+- **Choose a supported effort per task.** Set `effort:` in reusable definitions
+  for a stable starting point. Claude Code 2.1.292+ also supports per-call
+  effort for non-fork agents. Check `CLAUDE_CODE_EFFORT_LEVEL` for overrides.
+- **Use Haiku for extraction and Sonnet for bounded implementation.** Give a
+  completion condition and require evidence for any verification claim.
+  Use Opus for complex coding and consider Fable for difficult investigations
+  or extended work where Opus falls short. Keep connected changes together.
+- **Compare total cost per successful task** using your own evaluations.
+  Recheck effort when models change. Explicitly bound any nested delegation,
+  especially when a reviewer must give an independent opinion.
 - **"Use as many agents as you want" is permission, not a target.** Opus models
   over-delegate.
 - **Run in parallel only when** no agent needs another's output, no two write
@@ -90,13 +80,18 @@ Load the prompting skill for the model that will run the brief:
 
 | Model | Skill |
 |---|---|
-| `opus`, `claude-opus-5-5` | `prompting-opus-5-5` |
-| `claude-opus-5` (pinned) | `prompting-opus-5` |
-| `sonnet`, `claude-sonnet-5-5` | `prompting-sonnet-5-5` |
-| `claude-sonnet-5` (pinned) | `prompting-sonnet-5` |
-| `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna` | `prompting-gpt-6-sol-luna` |
-| `gpt-6-astra` | `prompting-gpt-6-astra` |
-| `gpt-5.6-*` | `prompting-gpt-5-6` |
+| `claude-fable-5-2` | `prompting-fable-5-2` |
+| `claude-opus-5-5` | `prompting-opus-5-5` |
+| `claude-sonnet-5-5` | `prompting-sonnet-5-5` |
+| `claude-haiku-5-5` | `prompting-haiku-5-5` |
+| `claude-opus-5` | `prompting-opus-5` |
+| `claude-sonnet-5` | `prompting-sonnet-5` |
+| `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna` | `prompting-gpt-6-sol-luna` |
+| `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra` | `prompting-gpt-6-astra` |
+| `gpt-6.1-terra` | `prompting-gpt-6-1-terra` |
+| `gpt-5.6-*` (legacy) | `prompting-gpt-5-6` |
+
+For an unlisted model, use the general brief above and check its vendor guide.
 
 For any model, give each directive its reason, in plain case, with no CRITICAL
 or ALL-CAPS.
@@ -112,9 +107,8 @@ or ALL-CAPS.
 
 ## Briefing codex
 
-- **Precedence:** include "Where this brief and AGENTS.md conflict, this brief
-  wins for this task." Name AGENTS.md rules rather than paraphrasing them;
-  contradictions burn reasoning.
+- **Precedence:** reference applicable project rules directly. Spell out
+  specific authorized exceptions and preserve sandbox and operator limits.
 - **Read-only sandbox:** tests, typecheckers and caches write files, so say
   "reason from source; do not run tests or builds" and run them yourself.
 - **Implementation:** give the full definition of done, a stop point, and the

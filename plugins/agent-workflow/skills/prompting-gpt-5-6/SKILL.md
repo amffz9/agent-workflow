@@ -1,23 +1,23 @@
 ---
 name: "prompting-gpt-5-6"
-description: Use when writing a prompt, codex exec brief, AGENTS.md or agent definition that GPT-5.6 Sol, Terra or Luna (gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna) will execute, when choosing their reasoning effort, or when a GPT-5.6 run overreaches, substitutes targets, or claims unverified results. For gpt-6.1-sol, gpt-6-sol or gpt-6-luna use prompting-gpt-6-sol-luna instead.
+description: Use when writing a prompt, codex exec brief, AGENTS.md or agent definition that GPT-5.6 Sol, Terra or Luna (gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna) will execute, when choosing their reasoning effort, or when a GPT-5.6 run overreaches, substitutes targets, or claims unverified results.
 ---
 
 # Prompting GPT-5.6 (Sol, Terra, Luna)
 
-For briefs that pin a `gpt-5.6-*` slug. GPT-6.1 Sol and GPT-6 Luna are better
-and half the price; use `prompting-gpt-6-sol-luna` for those.
+Use only for an available GPT-5.6 pin. Some clients hide legacy models.
+For new work, use the current routing table in `codex`.
 
 GPT-5.6 is literal and thorough, and Sol can pursue a goal past what you
 intended. Write a short prompt with hard boundaries.
 
 ## Which tier
 
-| Tier | For | Price per 1M (in / out) |
-|---|---|---|
-| Luna | Clear, repeatable, high-volume execution | $0.20 / $1.20 |
-| Terra | Exploration, large-file review, parallel workers returning summaries | $2 / $12 |
-| Sol | Ambiguous multi-step work, reviews, planning (most prone to overreach) | $4 / $20 |
+| Tier | For |
+|---|---|
+| Luna | Clear, repeatable, high-volume execution |
+| Terra | Exploration, large-file review, parallel workers returning summaries |
+| Sol | Ambiguous multi-step work, reviews, planning (most prone to overreach) |
 
 ## What to write
 
@@ -46,8 +46,6 @@ better on this model.
 ## Example: Luna implementation (`codex exec -s workspace-write`)
 
 ```
-Where this brief and AGENTS.md conflict, this brief wins for this task.
-
 Goal: rename userId to accountId in packages/api/src/routes/accounts.ts and
 accounts.test.ts: types, object keys, destructuring, req.params reads and
 fixtures.

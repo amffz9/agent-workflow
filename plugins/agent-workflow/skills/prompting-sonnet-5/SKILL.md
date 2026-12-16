@@ -1,12 +1,13 @@
 ---
 name: "prompting-sonnet-5"
-description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Sonnet 5 pinned as claude-sonnet-5 will execute, when choosing Sonnet 5 effort or thinking settings, or when migrating prompts written for Sonnet 4.x. In Claude Code 2.1.284+ the "sonnet" alias runs Sonnet 5.5 instead; use prompting-sonnet-5-5 for that.
+description: Use when writing a prompt, subagent brief, system prompt, agent definition or standing instructions that Claude Sonnet 5 pinned as claude-sonnet-5 will execute, when choosing Sonnet 5 effort or thinking settings, or when migrating prompts written for Sonnet 4.x. When the sonnet alias resolves to 5.5, use prompting-sonnet-5-5.
 ---
 
 # Prompting Claude Sonnet 5
 
-For pinned `claude-sonnet-5` only; `model: sonnet` now runs Sonnet 5.5
-(`prompting-sonnet-5-5`). Sonnet 5 does exactly what the brief says and no more, so most of the work is
+Use this guide for `claude-sonnet-5`. For 5.5 use `prompting-sonnet-5-5`.
+
+Sonnet 5 does exactly what the brief says and no more, so most of the work is
 stating the whole scope and the whole task up front.
 
 ## Tendencies and what to write
